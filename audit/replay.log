@@ -1,0 +1,8 @@
+93eb2df13abd809e8ec040acc544d0030a01024cd47e7d2c27455f8debb97972  LeanExport/Parse.lean
+3cefe9a7cff405ba83aaec0d6195a38a68ea755b9199863e532813396a0ddb77  vendor/UniformBombieriLangProved.solution.ndjson.zst
+9de58dc8d3c587aebab882f08f27cbbdc85a3a899240f0cc8b5e523cc449b587  .lake/proof/solution.ndjson
+Build completed successfully (8924 jobs).
+Lean 4.34.1. Reading proof export
+Export size: 212270 declarations. New: 83890. Starting kernel replay.
+Kernel checked w823025.w765667 : UniformBombieriLang.Statement
+Wrote ArithmeticReplay.olean

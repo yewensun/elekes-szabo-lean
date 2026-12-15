@@ -1,0 +1,9 @@
+Checking GeoUltra
+Checking GeoIdeal
+Checking GeoLift
+Checking GeoLimit
+Checking GeoSpecial
+Checking Geometry
+Checking Descent
+'ER.Project04.descendGT' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Limit

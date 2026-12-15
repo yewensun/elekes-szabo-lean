@@ -1,0 +1,5 @@
+Verified SHA-256 Statements/UniformBombieriLang.lean 012e92e73d3e873298f4305af80a7bc5dc625330d974bb9219aaf308b637a0a7
+Verified SHA-256 vendor/ReadProof.lean 93eb2df13abd809e8ec040acc544d0030a01024cd47e7d2c27455f8debb97972
+All local library modules reached from ES.lean: 152
+Checked Lean sources (libraries, external proofs and checks): 167
+No placeholders, native decisions, unsafe or partial declarations or additional axioms found in those files.

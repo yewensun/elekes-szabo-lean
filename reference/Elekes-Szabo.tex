@@ -1,0 +1,1230 @@
+% !TeX program = pdflatex
+% Standalone source. Run pdfLaTeX twice to resolve cross-references.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathtools,amssymb,newtxtext,newtxmath}
+\usepackage[width=153mm,height=236mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[thm]{Definition}
+\newtheorem{inputthm}[thm]{Arithmetic input}
+\theoremstyle{remark}
+\newtheorem{remark}[thm]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\numberwithin{equation}{section}
+\setlist[enumerate]{leftmargin=2em,itemsep=3pt,topsep=5pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.7em,itemsep=3pt,topsep=4pt,parsep=0pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\makeatletter
+\def\ps@articleheads{%
+  \let\@oddfoot\@empty\let\@evenfoot\@empty
+  \def\@oddhead{\small\hfil\textsc{\runningtitle}\hfil\llap{\thepage}}%
+  \let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{articleheads}
+
+\newcommand{\runningtitle}{The Elekes--Szab\'o problem over the integers}
+\title{The exponent \(3/2\) in the Elekes--Szab\'o problem\\ over the integers}
+\date{December 15, 2026}
+\keywords{Elekes--Szab\'o problem, rational points, ramification, varieties of general type}
+\hypersetup{pdftitle={The exponent 3/2 in the Elekes--Szab\'o problem over the integers}}
+\begin{document}
+\begin{abstract}
+Let \(F\) be an irreducible complex polynomial in three variables, each of
+which occurs in \(F\). We propose a proof that, outside the usual
+group alternative, \(F\) has \(O_{d,\varepsilon}(N^{3/2+\varepsilon})\)
+zeros on a product of three sets of \(N\) integers, where \(d=\deg F\).
+The argument uses the uniform Bombieri--Lang covering theorem and also
+applies to sets in a common number field of bounded degree.
+The key configuration is a chain of copies of \(K_{2,2}\).
+At a ramified point of a suitable coordinate projection, the equations
+of the chain specialize to a cover obtained by taking roots of
+differences. A maximum spanning tree controls the orders of a
+bicanonical form on this cover.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+
+Given three finite sets of numbers, how often can a fixed algebraic
+relation hold among their elements? For example, the equation
+\(x+y=z\) has order \(N^2\) solutions on three copies of
+\(\{1,\ldots,N\}\). Elekes and Szab\'o~\cite{ES} showed that a
+one-dimensional group law underlies the exceptional surfaces for this
+problem. We use the local formulation of the alternative
+of Raz, Sharir and de Zeeuw~\cite[Theorem~1.1]{RSZ}.
+
+\begin{definition}
+An irreducible surface \(V=Z(F)\subset\C^3\) is \emph{of group type}
+if there is a proper closed algebraic subset \(V_0\subset V\) such
+that near each point of \(V\setminus V_0\) there are biholomorphic
+changes of the individual coordinates satisfying
+\[
+             F(x,y,z)=0
+             \quad\Longleftrightarrow\quad
+             \phi(x)+\psi(y)+\chi(z)=0.
+\]
+The functions may depend on the point. This includes the local
+relations arising from the multiplicative group and from elliptic curves.
+\end{definition}
+
+Write \(I_F(A,B,C)=|Z(F)\cap(A\times B\times C)|\).
+For sets of equal size the exponent \(11/6\) over \(\C\) is due to
+Raz, Sharir and de Zeeuw~\cite[Theorem~1.1]{RSZ}. Over the reals
+Solymosi and Zahl~\cite[Theorem~1.4]{SZ} obtained \(12/7\).
+Over \(\Q\), Makhul, Roche-Newton, Stevens and Warren
+\cite[Theorem~3]{MRSW} used uniform bounds for rational points on
+curves to estimate incidences for a family of surfaces
+\(q(x,y,z)^2=p(x,y)\). Their argument assumes the Uniformity
+Conjecture for curves. Here we use a covering theorem in higher
+dimensions. The coefficients of the surface remain unrestricted.
+
+\begin{thm}\label{main}
+Fix positive integers \(d,h\) and a real number \(\varepsilon>0\).
+Let \(F\in\C[x,y,z]\) be irreducible of total degree at most \(d\),
+with \(F_xF_yF_z\ne0\) as a polynomial. Suppose that \(Z(F)\) is not
+of group type. Using Arithmetic input~\ref{input}, one has
+\begin{equation}\label{bound}
+               I_F(A,B,C)\ll_{d,h,\varepsilon}N^{3/2+\varepsilon}
+\end{equation}
+whenever \(A,B,C\) have at most \(N\) elements each and lie in
+one number field \(K\subset\C\) of degree at most \(h\).
+In particular, for integer sets the implied constant depends only on
+\(d\) and \(\varepsilon\).
+\end{thm}
+
+\subsection{The lower bound}
+The exponent in \eqref{bound} is sharp up to \(\varepsilon\), even for
+a quadratic polynomial and three identical intervals. The construction
+of Makhul, Roche-Newton, Warren and de Zeeuw
+\cite[Theorem~3 and \S2]{MRWZ}, which they relate to a unit-distance
+construction of Valtr, takes
+\[
+                   z=f(x,y)=x+(x-y)^2.
+\]
+The polynomial \(f-z\) is irreducible. A local additive representation
+would force \(f_x/f_y\) to be a product of functions of the individual
+variables, as in the derivative test of~\cite[Lemma~7]{MRWZ}. Writing \(s=x-y\), we find instead that
+\[
+ \partial_x\partial_y\log(f_x/f_y)
+              =\frac{4}{(1+2s)^2}-\frac{1}{s^2}\not\equiv0.
+\]
+For \(1\le k\le\lfloor N/2\rfloor\) and
+\(0\le j\le\lfloor\sqrt{N/2}\rfloor\), the triples
+\((k,k+j,k+j^2)\) are distinct solutions in \(\{1,\ldots,N\}^3\).
+Thus the number of solutions is \(\gg N^{3/2}\).
+
+\subsection{Outline of the proof}
+Suppose the number of triples exceeds \(N^{3/2+\delta}\) for some
+fixed \(\delta>0\). After choosing a suitable projection we fix one
+value of the third coordinate for each incident pair. The auxiliary graph on
+same-side pairs contains many paths of any fixed length. A path gives
+a sequence of rectangles in the original graph. In
+Section~\ref{sample} we choose these rectangles so that the whole
+configuration avoids a prescribed algebraic exceptional set with
+probability tending to one.
+
+The reason for using rectangles is geometric. Every interior vertex
+of a chain belongs to four edges, while the number of boundary
+vertices is independent of its length. For the surface \(z=x^2+xy\),
+for instance, the projection onto \((y,z)\) gives
+\((2x+y)^2=y^2+4z\). At a general point of the branch curve the
+leading equation, in suitable local coordinates, is a square root of
+a difference. Section~\ref{powers} proves that the corresponding
+system of power equations is of general type after fixing the boundary.
+The proof uses the cuts of the graph to control poles at infinity.
+
+Sections~\ref{mixed}--\ref{deg} give the passage from an arbitrary
+surface to this model. A choice of sheets along the two coordinate axes
+must be made consistently throughout the chain. The resulting coloring
+allows the specialization to take place on a component containing the
+configurations counted in the original coordinates.
+Section~\ref{arith} gives a relative form of the arithmetic input.
+In Section~\ref{uniform} we apply it with both the boundary and the
+coefficients as parameters, obtaining a bounded number of configurations
+per boundary outside one proper closed subset.
+
+The strategy of fixing exterior coordinates, specializing the
+equations and bounding points on the fibers comes from the companion
+manuscript~\cite[\S\S2--4]{erComp}. Section~\ref{arith} reproduces
+its argument for families. The proof below uses a walk on pairs in
+place of conditional resampling. It does not require the
+Elekes--R\'onyai estimate of that manuscript.
+
+\section{Sampling chains of rectangles}\label{sample}
+
+For an integer $L\ge1$, let $\Gamma_L$ be the graph with layers
+$0,\ldots,L+1$, each consisting of two labeled vertices. Every two
+consecutive layers span a copy of $K_{2,2}$, and there are no other
+edges. The four vertices in layers $0$ and $L+1$ form the
+\emph{boundary}. The numbers of interior vertices and edges are,
+respectively,
+\[
+                       n=2L,\qquad m=4(L+1)=2n+4 .
+\]
+
+Thus $\Gamma_L$ is the two-fold blow-up of a path on $L+2$ vertices.
+Grzesik, Janzer and Nagy~\cite[Theorem~1.6 and \S2]{GJN} used a
+random walk on an auxiliary graph of vertex sets to embed blow-ups of
+trees. Here we prune the graph of ordered pairs before walking. This
+gives two bounds that we need simultaneously, one for algebraic
+exceptional sets and one for prescribed endpoints.
+
+Consider a simple bipartite graph with vertex classes $X,Y\subset\C$,
+each of cardinality at most $N$. We distinguish the two classes even
+if the sets overlap. A \emph{configuration} is a graph homomorphism
+from $\Gamma_L$ that maps the even layers into $X$ and the odd layers
+into $Y$. We allow repeated vertices. Each edge of the target graph
+may carry a fixed label, in which case the configuration inherits
+these labels. Write $P_i$ for the ordered pair of values in layer $i$.
+
+\begin{lem}\label{chain}
+Let $0<\delta<1/2$ and $c>0$. Suppose the bipartite graph has at least
+$cN^{3/2+\delta}$ edges. For all sufficiently large $N$ there is a
+probability measure on configurations with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For any nonzero polynomial $Q$ of total degree at most $D$ in
+the $2L+4$ vertex coordinates,
+\[
+           \Pr\bigl(Q(P_0,\ldots,P_{L+1})=0\bigr)
+                      \le 8(L+2)D N^{-\delta}.
+\]
+\item Any family of configurations containing at most $B$ members
+for each choice of the boundary values $(P_0,P_{L+1})$ has measure at
+most
+\[
+                        B N^4(8N^{-2\delta})^{L+2}.
+\]
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+Form an auxiliary bipartite graph whose vertices on each side are the
+ordered pairs of distinct vertices on that side. Join two pairs if
+all four edges between them are present in the original graph. If
+$s(p)$ denotes the number of common neighbors of the entries of $p$,
+its degree in the auxiliary graph is $D(p)=s(p)(s(p)-1)$.
+
+Write $M$ and $R$ for the edge counts of the original and auxiliary
+graphs. Let $\mathcal P_X$ be the set of ordered pairs on the $X$ side.
+Two applications of Cauchy--Schwarz give
+\[
+\begin{aligned}
+ S&=\sum_{p\in\mathcal P_X}s(p)
+    =\sum_{y\in Y}\deg(y)(\deg(y)-1)
+       \ge M^2/N-M\gg_c N^{2+2\delta},\\
+ R&=\sum_{p\in\mathcal P_X}D(p)
+       \ge S^2/N^2-S\gg_c N^{2+4\delta}.
+\end{aligned}
+\]
+First delete all pairs $p$ on either side with $s(p)<N^\delta$.
+This costs at most $2N^{2+2\delta}=o(R)$ edges. Then repeatedly delete
+any pair whose current degree is less than one quarter of its original
+degree $D(p)$. The second stage removes at most
+$\sum_p D(p)/4=R/2$ edges, where the sum runs over both sides. A
+nonempty graph remains, and every surviving pair $p$ has at least
+$s(p)^2/8$ surviving neighbors.
+
+Start at an arbitrary surviving pair on the $Y$ side. At each of
+$L+2$ steps choose a uniformly random surviving neighbor of the current
+pair. Record only the arrivals $P_0,\ldots,P_{L+1}$, omitting the
+starting pair. Conditional on any history, each possible next pair has
+probability at most $8N^{-2\delta}$. Multiplying these bounds and
+summing over the at most $N^4$ choices of boundary gives (ii).
+
+At a step from $p$, the possible next pairs fill at least one eighth
+of a Cartesian square of side cardinality $s(p)$. By the
+Schwartz--Zippel bound~\cite[Lemma~A.4]{RSZ}, a nonzero bivariate
+polynomial of degree at most $D$ has at most $D s(p)$ zeros on this
+square. To prove (i), expand $Q$ in the last pair of variables
+and select a nonzero coefficient. By induction on the number of layers,
+the probability that this coefficient vanishes on the preceding pairs
+is at most $8(L+1)D N^{-\delta}$. On every remaining history, the
+square estimate bounds the conditional probability of a zero by
+$8D/s(p)\le8D N^{-\delta}$. The same estimate at the first step starts
+the induction.
+\end{proof}
+
+We will take $L$ large enough that $2\delta(L+2)>4$. For fixed $B,D$,
+both bounds in Lemma~\ref{chain} then tend to zero. In particular,
+outside the zero set of any one nonzero polynomial of bounded degree,
+some boundary admits more than $B$ configurations.
+
+\section{General type of the power equations}\label{powers}
+
+Assign pairwise distinct complex constants to the four boundary
+vertices of $\Gamma_L$. Write $u_1,\ldots,u_n$ for the interior
+coordinates and use $u_i$ at a boundary vertex for the assigned
+constant. Orient each edge arbitrarily and put $\ell_e=u_i-u_j$ for
+$e=ij$. We consider the affine variety
+\begin{equation}\label{power}
+           w_e^{r_e}=\ell_e\qquad(e\in E(\Gamma_L)),
+                        \qquad r_e\in\Z,\quad r_e\ge2 .
+\end{equation}
+
+For a one-dimensional precedent, Alon, Angel, Benjamini and
+Lubetzky~\cite[\S4.3, Lemma~4.5]{AABL} compute the genus of the
+cover obtained by adjoining square roots of several translates of
+one variable. For simultaneous square-root conditions on surfaces,
+see Tao's residue calculation~\cite{TaoU} and the work of Ascher,
+Braune and Turchet~\cite[\S4]{ABT}. Here the branch hyperplanes
+depend on the edges of a graph.
+
+\begin{prop}\label{gt}
+The variety~\eqref{power} is integral of dimension $n$ and has a smooth
+projective model of general type. On the open set where all $w_e$ are
+nonzero, the differentials of the equations are independent with the
+boundary values fixed.
+\end{prop}
+
+\begin{proof}
+The affine hyperplanes $\ell_e=0$ are pairwise distinct, since each
+edge has an interior endpoint and the boundary constants are distinct.
+Adjoin the roots in~\eqref{power} successively to $\C(u_1,\ldots,u_n)$.
+At the valuation of the next hyperplane, the roots already adjoined
+are roots of units, so the preceding extension is unramified there.
+The next polynomial is Eisenstein at any extension of this valuation.
+Thus the total field degree is $\prod_e r_e$. The affine algebra is
+free of this rank over $\C[u_1,\ldots,u_n]$ by monicity and hence
+embeds into the field just constructed. The Jacobian with respect to
+the $w_e$ is diagonal and invertible when all $w_e\ne0$.
+
+We need two properties of $\Gamma_L$. First, any set of $s\ge2$
+vertices induces at most $2s-3$ edges. Indeed, write $n_i\in\{0,1,2\}$
+for the number of chosen vertices in layer $i$, and let $p$ be the first
+occupied layer. The induced edge count is $\sum_{i>p}n_{i-1}n_i$.
+If $n_p=2$, this is at most $2(s-2)$. If $n_p=1$, the layer preceding
+the next occupied layer contains at most one chosen vertex. This saves
+at least one from the bound $2(s-1)$. Second, the cut separating a
+nonempty set of interior vertices from its complement has at least
+four edges. A singleton has degree four, and for $s\ge2$ the cut
+has size at least $4s-2(2s-3)=6$.
+
+Let $W$ be a smooth projective model of~\eqref{power}. Consider the
+rational bicanonical form
+\[
+              \Theta=
+      \frac{(du_1\wedge\cdots\wedge du_n)^{\otimes 2}}{\prod_e\ell_e}.
+\]
+When all $r_e=2$, this is, up to a constant, the square of the
+complete-intersection residue. The edge bound above has a familiar
+interpretation for the affine arrangement. At a nonempty proper
+intersection flat $D$, each connected component of the equalities
+contains at most one boundary vertex. A component on $s$ vertices
+contributes $s-1$ to the codimension and at most $2s-3$ hyperplanes
+if $s\ge2$. Thus fewer than $2\operatorname{codim} D$ hyperplanes
+contain $D$. This is the condition for the multiplier ideal at
+coefficient $1/2$ to be trivial in Musta\c{t}\u{a}'s formula
+\cite[Theorem~0.1]{Mus}, applied locally after translation. We give
+a direct calculation on the cover that also treats infinity.
+
+We show that $\Theta$ is regular and vanishes along every polar
+divisor of any $u_i$. Fix a prime divisor of $W$, let $v$ be its
+normalized valuation, and set $a_e=v(\ell_e)\in r_e\Z$.
+
+Identify the four boundary vertices to a single root, retaining
+parallel edges. Write $G$ for the resulting connected multigraph and
+$E$ for its edge set. For any spanning tree $T$ of $G$ we have
+\[
+                \bigwedge_{e\in T}d\ell_e
+                      =\pm du_1\wedge\cdots\wedge du_n .
+\]
+Indeed, ordering the vertices away from the root gives a triangular
+change of coordinates with diagonal entries $\pm1$. The different
+constants on the original boundary disappear upon differentiation.
+For a local parameter $\tau$ write $\ell_e=\tau^{a_e}g_e$ with $g_e$
+a unit. In the wedge of the $d\log\ell_e$ for $e\in T$ at most one
+factor can contribute $d\tau/\tau$. We conclude that
+\begin{equation}\label{ord}
+             \ord_v\Theta\ge 2\sum_{e\in T}a_e-\sum_{e\in E}a_e-2 .
+\end{equation}
+
+Choose $T$ by Kruskal's algorithm~\cite[Construction~A]{Kruskal} in decreasing order of the weights
+$a_e$. For $J\subseteq E$, let $\rk J$ be the number of edges in a
+maximal forest of $J$. For each integer $j\ge1$ put
+\[
+ A_j=\{e:a_e\ge j\},\qquad D_j=\{e:a_e\le-j\},\qquad
+ c_j=n-\rk(E\setminus D_j).
+\]
+The algorithm selects a maximal forest at each weight threshold, so
+$|T\cap A_j|=\rk A_j$ and $|T\cap D_j|=c_j$. Summing the positive and
+negative levels of each integer weight separately gives
+\begin{equation}\label{tree}
+  2\sum_{e\in T}a_e-\sum_{e\in E}a_e
+      =\sum_{j\ge1}\bigl(2\rk A_j-|A_j|+|D_j|-2c_j\bigr).
+\end{equation}
+
+Consider $A_j$ first in the original graph. No path in $A_j$ joins
+two distinct boundary vertices, since summing the signed differences
+along such a path would give a nonzero constant of positive valuation.
+Each connected component with at least one edge thus contains at most
+one boundary vertex. A component on $s$ vertices has rank $s-1$ and at
+most $2s-3$ edges. After the identification, the components meeting the
+boundary intersect only at the root, so their ranks add. It follows
+that $2\rk A_j-|A_j|\ge1$ whenever $A_j$ is nonempty.
+
+In the graph $G$ with $D_j$ deleted, exactly $c_j$ components do not
+contain the root. If $c_j>0$, each such component has at least four
+edges in its cut in $G$. The same is true for the root component,
+since its complement is a nonempty set of interior vertices. All
+edges between components belong to $D_j$, whence
+$2|D_j|\ge4(c_j+1)$. Thus $|D_j|-2c_j\ge2$ if $c_j>0$, and this
+term is nonnegative in all cases.
+
+If some $\ell_e$ has a pole, then $a_e\le-2$ by divisibility, and
+there is an interior vertex $i$ with $v(u_i)\le-2$. For $j=1,2$
+this vertex cannot be joined to the root in $E\setminus D_j$.
+Otherwise, summing along the path up to its first boundary vertex
+would give $v(u_i)>-j$. Hence $c_1,c_2>0$, and the right side
+of~\eqref{tree} is at least four. By~\eqref{ord},
+$\ord_v\Theta\ge2$. This case includes every pole of an interior
+coordinate, since a path from that vertex to the boundary must
+contain an edge with a pole.
+
+If there are no poles but some $a_e>0$, then $A_1,A_2$ are both
+nonempty, again by divisibility. Equations~\eqref{ord}
+and~\eqref{tree} give $\ord_v\Theta\ge0$. Finally, if all weights
+vanish, all the $u_i$ are regular at this divisor and the denominator
+of $\Theta$ is a unit.
+
+Only finitely many prime divisors occur in the polar divisors of the
+$u_i$. For sufficiently large $M$, the sections $\Theta^{\otimes M}$
+and $u_i\Theta^{\otimes M}$ for $1\le i\le n$ are therefore regular
+in codimension one and hence everywhere on $W$. Their ratios give
+$n$ algebraically independent functions. Thus the pluricanonical
+image has dimension $n$, proving the proposition.
+\end{proof}
+
+\section{Mixed ramification and the group alternative}\label{mixed}
+
+Let $M_F$ be the function field of the surface $F(x,y,z)=0$. Since $F$ is
+irreducible and involves all three variables, each pair of coordinates is
+algebraically independent and generates a subfield of finite index in $M_F$.
+For the projection onto $(x,y)$ we consider the normalization of
+$\PP^1_x\times\PP^1_y$ in $M_F$.
+
+Call an irreducible curve in a product of two curves \emph{mixed} if it
+dominates both factors. We say that the projection has \emph{mixed
+ramification} if some prime divisor of the normalization lying over a mixed
+curve has ramification index greater than one. This definition allows $z$
+to have a pole along the ramification divisor.
+
+\begin{lem}\label{nongroup}
+If none of the three coordinate projections has mixed ramification, the
+surface is of group type.
+\end{lem}
+
+\begin{proof}
+We first recall a consequence of the product formula for the fundamental
+group. A finite cover of $\PP^1\times\PP^1$ with no mixed ramification is
+dominated, over a dense open set, by a product of covers of the two factors.
+Indeed, for the normalization one can delete finitely many horizontal and
+vertical fibers so that the cover is finite \'etale over the remaining
+product $U\times V$. Any isolated points of the branch locus can be
+removed by deleting their first coordinates. The monodromy representation
+is a finite permutation representation of $\pi_1(U)\times\pi_1(V)$ in the
+complex topology. The product of the kernels of its two restrictions lies
+in its kernel. By the Riemann existence theorem~\cite{Rie}, the
+corresponding connected finite Galois covers of $U$ and $V$ have the
+required property. We discuss fields of definition in
+Section~\ref{uniform}.
+
+Apply this construction to the projection onto $(x,y)$, and take the
+smooth projective completions $P,Q$ of the two covering curves. On
+$P\times Q$ the coordinates have the form
+\[
+             x=x(p),\qquad y=y(q),\qquad z=f(p,q).
+\]
+Choose nonzero rational vector fields on $P$ and $Q$ and denote the
+induced derivations by $D_P$ and $D_Q$. Both $D_P f$ and $D_Q f$ are
+nonzero, by algebraic independence of the coordinate pairs. We claim that
+the divisor of
+\[
+                         R=\frac{D_P f}{D_Q f}
+\]
+is supported on fibers of the two projections.
+
+Let $D\subset P\times Q$ be a mixed curve. At a general point of $D$
+the two vector fields are regular, nonvanishing and transverse to $D$,
+since both projections of $D$ are separable. If $f$ is constant along
+$D$, put $g=f-c$ for a finite value $c$, and $g=1/f$ for the value
+$\infty$. The quotient of derivatives is unchanged. If $g$ vanishes
+to order $e$ along $D$, transversality gives
+$\ord_D(D_P g)=\ord_D(D_Q g)=e-1$.
+
+Suppose instead that $f$ varies along $D$. The images of $D$ under
+$(x,f)$ and $(y,f)$ are both mixed. The extension
+$\C(P\times Q)/M_F$ is unramified at $D$, since the product cover over
+$(x,y)$ is unramified there. By hypothesis the restriction of this
+valuation to $M_F$ is unramified over both $\C(x,f)$ and $\C(y,f)$.
+Thus both maps $(x,f)$ and $(y,f)$ have full rank at a general point
+of $D$. Indeed, a transverse parameter pulls back with order one, and
+the induced extension of the residue fields is separable. As $D_P x$
+and $D_Q y$ are units at the generic point of $D$, the two Jacobian
+determinants show that $D_Q f$ and $D_P f$ are units there as well.
+This proves the claim.
+
+For general $q_0\in Q$, the function $R(p,q)/R(p,q_0)$ has divisor
+supported on fibers of the map to $Q$. It is therefore constant on each
+general complete fiber $P\times\{q\}$. Hence $R=a(p)b(q)$. Passing to
+local coordinates $x,y$ near a general point and writing $z=h(x,y)$,
+we can absorb the coefficients of the vector fields into the two factors
+to obtain $h_x/h_y=A(x)/B(y)$. If $s'=A$ and $t'=B$, then in the
+coordinates $s,t$ the two partial derivatives of $h$ agree. Consequently
+$h=H(s(x)+t(y))$, with all three one-variable functions locally
+invertible.
+
+To see that this gives the required Zariski open set, consider the
+rational function on the surface
+\begin{equation}\label{curv}
+              \partial_y\!\left(
+              \frac{\partial_x(h_x/h_y)}{h_x/h_y}\right).
+\end{equation}
+Up to normalization, \eqref{curv} is the coefficient of the
+Blaschke curvature of the web given by $x,y,h$. For the classical
+formula see~\cite[Theorems~2--3]{Iz}. For the differential criterion
+and its propagation on the real coordinate-regular locus in the
+Elekes--Szab\'o problem, see Makhul~\cite[Theorem~2.3 and Lemma~4.1]{Mak}.
+Here $h_x/h_y=F_x/F_y$ and the derivations are given by implicit
+differentiation. The function vanishes on an analytic open set, hence
+identically. Around every smooth point with $F_xF_yF_z\ne0$, one can
+now separate a local logarithm of $h_x/h_y$ into a sum of functions of
+$x$ and $y$ and repeat the integration. This proves the lemma.
+\end{proof}
+
+\section{Irreducible components of the configuration space}\label{mono}
+
+After permuting the coordinates, Lemma~\ref{nongroup} allows us to
+assume that the projection onto $(x,y)$ has mixed ramification. Write
+$I,J$ for the two vertex classes of $\Gamma_L$. The equations of
+interest are
+\begin{equation}\label{config}
+                 F(x_i,y_j,z_e)=0
+                 \qquad(e=ij\in E(\Gamma_L)),
+\end{equation}
+with a separate variable $z_e$ for each edge. For a single rectangle
+these are the equations of the variety $V$ of Raz, Sharir and
+de Zeeuw~\cite[\S\S3.1--3.2]{RSZ}, extending Tao's four-value
+map~\cite[Theorem~41, (33)]{TaoR}. We join rectangles along pairs of
+vertices and fix the two end layers.
+
+These equations may define
+a reducible variety. We will color the triples on the original surface
+so that all configurations of a given color lie in one irreducible
+component. We will also locate a ramification point shared by all edges
+on that same component.
+
+\subsection{Separating the covers of the two factors}
+
+Set $K=\C(x,y)$, let $L_0/K$ be the Galois closure of $M_F/K$, and write
+$G_0=\Gal(L_0/K)$. The action of $G_0$ on the $q=\deg_z F$ sheets is
+faithful and transitive. Let $H$ be the subgroup generated by the inertia
+groups in $L_0/K$ at all prolongations of the valuations of mixed curves.
+For the facts about tame inertia used here see~\cite[Tag 09E3]{flat}.
+It is nontrivial by mixed ramification and normal by construction.
+
+The normalization in $L_0^H$ has no mixed ramification. By the product
+construction in the proof of Lemma~\ref{nongroup}, there are nonempty
+opens $U,V$ of the affine lines and connected finite \'etale Galois
+covers $U'\to U$, $V'\to V$ for which $K'=\C(U'\times V')$ contains
+$L_0^H$. All the inertia groups generating $H$ fix $K'\cap L_0$, since
+$K'/K$ is unramified at every mixed curve. Thus
+\[
+                K'\cap L_0=L_0^H,\qquad
+                \Gal(L_0K'/K')\simeq H .
+\]
+The inertia groups above mixed curves in $U'\times V'$ still generate
+$H$. Indeed, extend each of the original valuations on $L_0$ to $L_0K'$.
+The base change is \'etale at the valuation in question. Restriction is
+injective on inertia and the ramification index is unchanged, so the
+inertia groups are identified. Each lifted curve still dominates both
+factors.
+
+Let $S$ be the normalization of $U\times V$ in $M_F$. The finite map
+$S\to U\times V$ is flat by miracle flatness~\cite{flat}, since a normal
+surface is Cohen--Macaulay and the base is smooth. The \'etale base change
+\[
+                 S'= S\times_{U\times V}(U'\times V')
+\]
+is normal. Its integral components $S'_O$ are open and closed, finite
+flat over $U'\times V'$, and indexed by the $H$-orbits $O$ on the
+sheets. Each orbit has size greater than one. Otherwise, by normality of
+$H$ and transitivity of $G_0$, the subgroup $H$ would fix every sheet.
+It follows that on each orbit some mixed inertia group acts nontrivially.
+A cycle of length $r\ge2$ of a generator of that inertia group gives a
+ramification divisor of index $r$ on $S'_O$ over a mixed curve.
+
+\subsection{Independence of the edge extensions}
+
+For a related use of monodromy orbits on a fiber product of two
+moving covers see Tao~\cite[Proposition~34]{TaoR}. In our setting
+each edge has a branch divisor at which every other edge extension
+is unramified. This gives a direct product for the whole chain.
+
+Put $P=(U')^I\times(V')^J$. For each edge $e=ij$, pull the extension
+$L_0K'/K'$ back to $\C(P)$ by the projection to its two endpoints.
+The remaining curve factors give a geometrically integral generic
+fiber, so the resulting extension is a field with group $H_e\simeq H$.
+Let $L_P$ be the compositum of the edge extensions. We claim that
+restriction gives an isomorphism
+\begin{equation}\label{indep}
+                 \Gal(L_P/\C(P))\ \simeq\ \prod_e H_e .
+\end{equation}
+
+Fix one edge $e$. A mixed branch curve for $e$ pulls back to an
+irreducible divisor in $P$ that imposes a condition only on the two
+endpoints of $e$. This divisor projects dominantly onto the endpoint
+pair of every other edge. Indeed, a different edge shares at most one
+endpoint with $e$, and the curve dominates each of its two factors.
+Consequently every other edge extension is unramified at the generic
+point of this divisor. Inertia in the compositum acts trivially on all
+those extensions and maps onto inertia for $e$, since adjoining the
+other extensions is unramified there. Varying the mixed curve and the
+prolongation of its valuation gives the full factor $H_e$ in the image
+of the restriction map. This proves~\eqref{indep}.
+
+\subsection{Coloring the triples}
+
+Let $D$ be the fiber product over $U^I\times V^J$ obtained by placing a
+point of $S$ above each endpoint pair. After pullback to $P$, it is
+the disjoint union of open and closed subschemes indexed by vectors
+$(O_e)_e$ of orbits, one for each edge. Each such subscheme is integral.
+Indeed, its generic algebra is a field by the transitive action of the
+group in~\eqref{indep} on $\prod_e O_e$. Finite flatness embeds its
+algebra over each nonempty affine open of $P$ into this field. In
+particular, no extra components occur over the branch locus.
+
+The deck group of $P\to U^I\times V^J$ permutes these integral
+components. Since it acts transitively on the lifts of each vertex
+tuple, two components in the same orbit have identical images in $D$,
+and components in different orbits have disjoint images. The images
+are closed by finiteness, hence also open, and are precisely the
+irreducible components of $D$. Write $D_O$ for the image associated
+with the constant vector $O_e=O$.
+
+Restrict the endpoint pair of each edge to the open subset of
+$U\times V$ where the leading coefficient and discriminant of $F$ in
+$z$ are nonzero. Over this open set the original surface is finite
+\'etale and agrees with $S$. Choose a lift to $U'$ of each first
+coordinate value and a lift to $V'$ of each second coordinate value,
+using the same lift whenever a value recurs on the same side. Color a
+triple by the orbit $O$ for which its lift belongs to $S'_O$. There are
+at most $q$ colors. The consistent choice of vertex lifts ensures that
+a configuration of color $O$ belongs to $D_O$. Denote by $Y_O$ the
+affine closure in the original coordinates of the corresponding open
+part of~\eqref{config}. It is birational to $D_O$ over the vertex space
+and dominates that space.
+
+\section{Specialization to the power equations}\label{deg}
+
+\begin{prop}\label{transfer}
+For every color $O$, each irreducible component of the geometric generic
+fiber of $Y_O$ over the four boundary coordinates is of general type.
+\end{prop}
+
+\begin{proof}
+We work on $D_O$, which has the same function field over the boundary
+as $Y_O$. The auxiliary covers will serve only to locate the point at
+which to specialize.
+
+Choose a general point $p'$ on a ramification divisor of $S'_O$ above a
+mixed curve. Let $p$ be its image in $S$, and let $(x_0,y_0)$ be the
+image in the plane. Assign $x_0$ to every vertex in $I$, $y_0$ to every
+vertex in $J$, and $p$ to every edge. This gives a point of $D_O$,
+since one can use the same pair of vertex lifts under $p'$ on every
+edge. As $D_O$ is open and closed in $D$, the whole germ of $D$ at this
+point lies in $D_O$.
+
+Write $b(x,y)=0$ for the plane branch curve, with $b$ irreducible. Both
+partial derivatives of $b$ are nonzero at $(x_0,y_0)$ by mixedness and
+the general choice of the point. By normality and separability, $S$ and
+its ramification divisor are smooth at $p$, with $y-y_0$ a local
+parameter on the divisor. The ramification index $r\ge2$ is unchanged
+by the \'etale base change. Choose a local equation $W\in M_F$ for the
+ramification divisor. Shrinking a neighborhood of $p$, we have
+\[
+                      b(x,y)=aW^r,\qquad a\in\mathcal O_S^\times ,
+\]
+and $(W,y)$ are \'etale coordinates. We may remove all other points of
+$S$ above $(x_0,y_0)$ from this neighborhood. In particular, $W$ and
+$a$ are rational functions on the original surface. We keep the unit
+$a$ in the equations throughout.
+
+Put $a_0=a(p)$, $\alpha=a_0/b_x(x_0,y_0)$ and
+$\beta=-a_0/b_y(x_0,y_0)$. With parameter $t$ set
+\[
+           X_i=x_0+\alpha t^r u_i,\qquad
+           Y_j^*=y_0+\beta t^r u_j .
+\]
+Choose a countable algebraically closed field of definition in $\C$ for
+the preceding data, including the point and the local chart. Fix the
+four boundary values of $u$ to be complex numbers algebraically
+independent over that field.
+
+For every edge $e=ij$ introduce a point $s_e$ of the chosen neighborhood
+in $S$ and a variable $w_e$, and impose
+\begin{equation}\label{deform}
+\begin{aligned}
+           y(s_e)&=Y_j^*, & W(s_e)&=tw_e,\\
+      a(s_e)w_e^r&=t^{-r}b(X_i,Y_j^*), & x(s_e)&=X_i .
+\end{aligned}
+\end{equation}
+The expression $t^{-r}b(X_i,Y_j^*)$ is a polynomial because
+$b(x_0,y_0)=0$. The last equation is redundant near the desired special
+fiber. Indeed, the other three imply $b(x(s_e),Y_j^*)=b(X_i,Y_j^*)$.
+The divided difference of $b$ in the first variable specializes to
+$b_x(x_0,y_0)\ne0$, so on the open set where it is a unit this equality
+implies $x(s_e)=X_i$ scheme-theoretically. We may restrict throughout
+to the inverse image of $D_O$.
+
+For $t\ne0$, the equations describe an open subset of $D_O$ over the
+rescaled boundary, with $w_e=W(s_e)/t$ uniquely determined. For $t=0$,
+each $s_e$ is $p$, and the remaining equations reduce to
+\[
+                          w_e^r=u_i-u_j .
+\]
+The family is smooth over the parameter line at every point of this
+special fiber with all $w_e\ne0$. In fact, for each edge, the first two
+equations in~\eqref{deform} have invertible differential in the two
+coordinates of $s_e$ and zero derivative in $w_e$ at $t=0$. The third
+equation has derivative $r a_0 w_e^{r-1}$ in $w_e$. These blocks give
+full rank with the boundary already fixed. By Proposition~\ref{gt},
+the special fiber has an $n$-dimensional component of general type
+meeting this smooth open set.
+
+Take the irreducible component of the total space through the generic
+point of this special component. Smoothness there shows that it
+dominates the parameter line and that the special component occurs
+with multiplicity one. Compactify projectively over the line and
+resolve, preserving the smooth generic point in question
+\cite[Theorem~27]{Kol}. The strict transform is birational to the
+chosen special component. Take the Stein factorization
+\cite[Tag 03H2]{spread} and work over the germ of the resulting normal, hence
+smooth, base curve below the strict transform. The morphism is now
+projective with connected fibers and smooth total space. By
+Takayama's theorem~\cite{Tak}, for every positive
+integer $k$ the $k$th plurigenus of a general smooth fiber is at least
+the birational $k$th plurigenus of the chosen special component. For
+each fixed $k$, cohomology and base change give the same inequality
+for the geometric generic fiber. The growth of these plurigenera
+therefore makes that fiber of general type.
+
+Passing to the Stein base selects a geometric component of the generic
+fiber of the deformation. The description for $t\ne0$ identifies it
+birationally with a component of the fiber of $D_O$ over the rescaled
+boundary, after extension to an algebraic closure of $\C(t)$. Those
+four boundary coordinates are still algebraically independent over
+the field of definition, since the rescaling is invertible over the
+field with $t$ adjoined. General type is invariant under extension of
+algebraically closed fields, by base change of pluricanonical sections
+on a smooth projective model. We have thus obtained one component of
+general type in the geometric generic boundary fiber of $D_O$.
+Since $D_O$ is integral and dominates the boundary space, the components
+of that fiber are conjugate. They are all of general type, as are the
+corresponding components for $Y_O$.
+\end{proof}
+
+\section{Rational points in families}\label{arith}
+
+For a complex affine variety \(X\subset\A^a\) and a subfield \(K\subset\C\), write
+\(X[K]=X(\C)\cap K^a\). This notation places a restriction on the coordinates of
+a point, even when \(X\) has no specified model over \(K\). We use general type in
+the birational sense, on a smooth projective model.
+
+\begin{inputthm}[Uniform Bombieri--Lang, {\cite{UBL}}]\label{input}
+Fix positive integers \(a,d_0,h\). There is a constant \(B=B(a,d_0,h)\)
+with the following property. Let \(X\subset\A^a_\C\) be cut out
+set-theoretically by equations of degree at most \(d_0\), and let
+\(K\subset\C\) be a number field of degree at most \(h\). There are
+irreducible closed subvarieties \(Z_1,\ldots,Z_b\subset X\) such that
+\[
+                   X[K]\subseteq\bigcup_{j=1}^b Z_j,\qquad b\le B.
+\]
+Each \(Z_j\) is cut out in \(\A^a\) in degrees at most \(B\).
+No positive-dimensional \(Z_j\) is of general type.
+\end{inputthm}
+
+This is a consequence of the covering assertion of Alp\"oge, Anonymous
+and Claude~\cite{UBL}. In their statement we use
+\texttt{UniformPoints.PointBounds.Lang}, the middle conjunct of
+\texttt{UniformBombieriLang.Statement}. The verification report
+cited there concerns that formal statement. The passage to families
+below requires a separate geometric argument.
+
+Take the
+algebraically closed field to be \(\C\), the transcendence set to be empty,
+and \(\sigma=\max(1,a,d_0,h)\). The bound there is
+\(\operatorname{ack}(23,\sigma+1)\). Both \(X\) and the \(Z_j\) may have
+arbitrary complex coefficients. Each \(Z_j\) is required to admit no dominant rational map to a
+positive-dimensional variety of general type at any finite weight. For this
+application it suffices to test the full function field,
+using the coordinate functions at the generic point as numerators and
+\(1\) as denominator, adjoining zero entries if needed.
+
+For completeness, suppose a smooth projective model \(W\) of an
+irreducible variety of dimension \(b'>0\) is of general type. Choose
+sections \(s_0,\ldots,s_{b'}\) of \(\omega_W^{\otimes m}\) such that
+\(z_i=s_i/s_0\), \(1\le i\le b'\), form a transcendence basis. Let
+\(D_i\) be the derivations dual to \(dz_i\) and write
+\[
+ s_0=g(dz_1\wedge\cdots\wedge dz_{b'})^{\otimes m}.
+\]
+Every discrete valuation ring of \(\C(W)\) containing \(\C\) has a center
+on \(W\) by properness. Choose functions \(u_j\) regular near the center
+whose differentials form a local frame. Then
+\(g=c\det(D_i u_j)^m\), with \(c\) in the valuation ring. Applying the
+same calculation to \(s_i\) gives the corresponding identity for \(gz_i\).
+These are the regularity conditions in the cited definition of general
+type. Thus a positive-dimensional variety of general type cannot occur
+as one of the covering varieties.
+
+\subsection{A fixed exceptional set}
+The input allows the \(Z_j\) to vary with the fiber and the number field.
+We need a single exceptional set in the total space. The problem of
+uniformity in families goes back to Caporaso, Harris and Mazur~\cite{CHM}
+and Abramovich and Voloch~\cite[Theorems~1.5--1.6]{AV}.
+
+The geometric principle we need appears in Davidson and Wooley
+\cite[Lemma~2.3]{DW}. Subvarieties of bounded degree that have
+positive dimension and fail to be of general type cannot sweep out
+a projective variety of general type. They use this principle to
+deduce a relative bound from weak Bombieri--Lang over \(\Q\)
+\cite[Proposition~2.1]{DW} and over a fixed number field
+\cite[Proposition~2.2]{DWK}. Here the parameters can be complex,
+the geometric generic fiber may have several components, and the
+bound is uniform in number fields of bounded degree. We give a
+proof using differentials and the bounded equations of the cover.
+
+\begin{lem}\label{moving}
+Let \(k\) be algebraically closed of characteristic zero, let \(V/k\)
+be an integral variety of general type, and let \(L/k\) be a finitely
+generated extension. Suppose that \(Z\subset V_L\) is geometrically
+integral of positive dimension and that the composite \(Z\to V_L\to V\)
+has dense image. Then \(Z\) is of general type over \(\overline L\).
+\end{lem}
+
+\begin{proof}
+Write \(b=\dim V\) and \(c=\dim Z\). By the density assumption \(Z\)
+meets the open set on which \(V\) is isomorphic to an open subset of a
+smooth projective model \(\widetilde V\). Resolve the rational map to
+obtain a smooth projective model \(W/L\) of \(Z\) and a morphism
+\(e:W\to\widetilde V_L\) which is an immersion on a dense open subset.
+The exact sequence
+\[
+ 0\longrightarrow\Omega^1_{L/k}\otimes_L\mathcal O_W
+  \longrightarrow\Omega^1_{W/k}
+  \longrightarrow\Omega^1_{W/L}\longrightarrow0
+\]
+is a sequence of vector bundles. In its \(b\)-th exterior power, the
+quotient with the fewest factors from the base is
+\(
+ \bigwedge^{b-c}\Omega^1_{L/k}\otimes_L\omega_{W/L}.
+\)
+The map from \(e^*\omega_{\widetilde V/k}\) to this quotient is
+generically nonzero. Indeed, dominance over \(k\) gives \(b\) independent
+absolute differentials, and their images span the \(c\)-dimensional
+space of relative differentials at the generic point. Contracting the
+first factor by a suitable \(L\)-linear functional gives a nonzero
+regular homomorphism
+\[
+               e^*\omega_{\widetilde V/k}\longrightarrow\omega_{W/L}.
+\]
+Choose a pluricanonical system of generic rank \(b\) on \(\widetilde V\).
+The generic point of \(Z\) maps into its full-rank locus by density.
+The corresponding tensor power of the homomorphism preserves section
+ratios. Their restrictions to \(W\) therefore have rank \(c\).
+\end{proof}
+
+\begin{prop}\label{rel}
+Let \(S\) be an integral affine complex variety and let
+\(Y\subseteq S\times\A^a\) be closed, integral and dominant over \(S\).
+Assume that every component of the geometric generic fiber is of general
+type. For each \(h\) there are a proper closed subset \(E\subsetneq Y\)
+and an integer \(B\) such that
+\[
+                   \#(Y_s[K]\setminus E_s)\le B
+\]
+for all \(s\in S(\C)\) and all number fields \(K\subset\C\) of degree
+at most \(h\).
+\end{prop}
+
+\begin{proof}
+Fix the bound \(B\) of Arithmetic input~\ref{input} for the equations of
+the fibers. Call an irreducible positive-dimensional subvariety of a
+fiber exceptional if it is cut out in degrees at most \(B\) and fails to
+be of general type. We show that their union is not dense in \(Y\).
+The remaining zero-dimensional members of each arithmetic cover then
+contribute at most \(B\) points.
+
+Suppose to the contrary that the union is dense. A list of
+\(\binom{a+B}{B}\) equations of degree at most \(B\) suffices for each
+exceptional variety, by taking a basis of the span of its defining
+equations and padding by zeros. Denote the list of coefficients by
+\(\lambda\). Consider triples \((s,\lambda,p)\) with the list defining
+an exceptional variety in \(Y_s\) and \(p\) any point on that variety.
+In the closure of these triples choose an irreducible component \(R\)
+dominating \(Y\) under \((s,\lambda,p)\mapsto(s,p)\). After removing the
+other components the triples are dense in \(R\). Let \(T\) be the closure
+of the image of \(R\) in the \((s,\lambda)\)-space.
+
+Over the geometric generic point of \(T\) the reduced zero set of the
+list is nonempty, positive-dimensional, irreducible, and contained in
+\(Y_s\). To justify this, containment and nonemptiness are constructible
+tests by Chevalley's theorem~\cite{spread}. If the generic set were
+finite, the same bound on its cardinality would hold on an open set by
+testing for tuples of distinct points. If it were reducible, two
+polynomials defined over a finite extension of \(\C(T)\) would have
+product zero on it while neither vanished identically. These three
+tests would persist over a nonempty open of a finite dominant cover of
+\(T\). Its image contains a nonempty open of \(T\), contrary to the
+dense set of irreducible examples.
+
+Inside an algebraic closure of \(\C(R)\), put \(k=\overline{\C(S)}\)
+and \(L=k\C(T)\). Write \(Z/L\) for the reduced zero set just obtained.
+The point \(p\) at the generic triple is generic over \(k\) on a
+component \(V\) of the geometric generic fiber of \(Y\), since \(R\)
+dominates \(Y\) and \(k/\C(S)\) is algebraic. The geometrically integral
+\(Z\) contains this point after extending scalars. Consequently \(Z\)
+lies in \(V_L\) and its image in \(V\) is dense. Lemma~\ref{moving}
+shows that \(Z\) is of general type.
+
+We spell out why this last conclusion contradicts the choice of \(T\).
+Over a finite extension of \(\C(T)\), choose a smooth projective model
+of the generic zero set, mutually inverse birational charts, and
+pluricanonical sections whose ratios have a nonzero differential minor
+of full rank. If the list generates a nonradical ideal, include generators
+of the generic radical and the ideal containments in both directions,
+up to powers. These preserve equality of the underlying zero sets.
+Spread out these finite data over a dominant generically finite cover
+of \(T\), shrinking the base as necessary~\cite{spread}.
+The projective fibers can be taken smooth and geometrically integral.
+The charts and the locus of the nonvanishing minor remain nonempty,
+and the identities for the sections on overlapping trivializations
+persist. At every exceptional sample in the image of this open, the
+affine variety is irreducible, so the nonempty birational chart is dense.
+It follows that this sample is of general type, a contradiction.
+Taking the closure of the exceptional union for \(E\) proves the result.
+\end{proof}
+
+\section{Uniformity in the surface and proof of the theorem}\label{uniform}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix \(d,h,\varepsilon\), choose \(0<\delta<\min(\varepsilon,1/2)\),
+and fix \(L\) with \(2\delta(L+2)>4\). If \eqref{bound} fails, there is
+a sequence of examples with \(N\to\infty\) and at least
+\(N^{3/2+\varepsilon}\) triples. Both the field and the polynomial may
+vary along this sequence.
+
+\subsection*{The coefficient variety}
+Among closed algebraic sets containing infinitely many terms of the
+sequence of coefficient vectors, choose one of minimal dimension and
+pass to an irreducible component \(T\) containing infinitely many
+terms. Restrict the sequence to this component. Each proper closed
+subset of \(T\) now contains only finitely many terms.
+
+Irreducibility and dependence on all three variables are constructible
+conditions by the coefficient tests for factorizations in bounded
+degree. The group alternative is also constructible. Indeed, where
+\(F_xF_yF_z\ne0\), the local additive condition is equivalent to the
+vanishing of \eqref{curv}, by the last part of the proof of
+Lemma~\ref{nongroup}. Clearing denominators, one tests divisibility of a
+polynomial of bounded degree by \(F\). Thus the geometric generic
+polynomial on \(T\) satisfies the hypotheses of the theorem. Choose the
+permutation of the axes, the two auxiliary covers and the varieties
+\(Y_O\) of Section~\ref{mono} for this polynomial. Proposition~\ref{transfer}
+applies to each \(Y_O\).
+
+We give some details on fields of definition. All the geometric
+calculations may be carried out over the algebraic closure of a
+finitely generated field of definition, embedded in \(\C\).
+In particular, the two auxiliary covers used in the product
+construction can be chosen over this algebraic closure. Restrict the
+finite \'etale cover to two coordinate slices through a common base
+point. For each restriction take the cover corresponding to the kernel
+of the permutation action on its sheets. It can be realized as a
+connected component of the space of orderings of the distinct sheets
+in a fiber. The fundamental group argument over \(\C\) shows that the
+original cover splits over the product of these two covers. Splitting
+is detected by the number of geometric connected components, which
+is unchanged by extending algebraically closed fields. The same
+invariance holds for general type by base change of global sections
+on a smooth projective model.
+
+\subsection*{Specialization of the colors}
+The covers, the decomposition into colors on the single-edge open
+set, and the equations defining the \(Y_O\) require only finitely
+many coefficients algebraic over \(\C(T)\). Pass to a finite dominant
+cover \(T'\to T\) and shrink to a nonempty affine open on which these
+data are defined. Let \(\theta'\in T'\) denote a lifted parameter.
+For each \(O\), let \(\mathcal Y_O\) be the closure of \(Y_O\) in the
+product of \(T'\) with the original affine configuration space.
+
+After further shrinking, the following properties hold on every fiber.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There is a polynomial \(\Delta(\theta',x,y)\) of bounded degree in
+\(x,y\), nonzero after each specialization. Its nonvanishing places the
+two vertices in the required open sets and ensures that both the
+leading coefficient and the discriminant in \(z\) are nonzero.
+\item Every vertex value on the appropriate open set has a lift.
+Each triple with \(\Delta\ne0\), together with lifts of its endpoints,
+has a well-defined color among at most \(d\) colors.
+\item A configuration with \(\Delta\ne0\) on every edge, a common lift
+at every shared vertex and color \(O\) throughout belongs, in the
+original coordinates, to \((\mathcal Y_O)_{\theta'}\).
+\end{enumerate}
+For (i) take the product of the open conditions and keep a nonzero
+coefficient. The failure loci of (ii) and (iii) are constructible.
+For instance, failure of (iii) is witnessed by a lifted configuration
+satisfying the color conditions and violating a defining equation of the
+closure. Chevalley's theorem applies to these finite systems of equations
+and inequations. Since all three properties hold at the geometric generic
+point, shrinking suffices. We need no assertion about irreducibility
+of each specialized fiber.
+
+\subsection*{The exceptional set in vertex coordinates}
+The integral variety \(\mathcal Y_O\) dominates \(T'\times\A^{n+4}\)
+and is generically finite over it, since there are only finitely many
+choices of \(z_e\) at each generic endpoint pair. Take as base instead
+\(T'\times\A^4\), retaining only the four boundary coordinates.
+By Proposition~\ref{transfer} the geometric generic fiber has all
+components of general type. Apply Proposition~\ref{rel} to this family.
+There is a proper closed subset \(\mathcal E_O\) outside which each
+choice of parameter and boundary allows at most \(B_O\) configurations
+over the given field. The coordinates being counted consist of the
+interior vertex coordinates and the original \(z_e\). No field
+condition on the lifts is involved.
+
+Since \(\dim\mathcal E_O<\dim T'+n+4\), its projection to the
+parameter and all vertex coordinates lies in the zero set of a
+nonzero polynomial
+\[
+                     Q_O(\theta',P_0,\ldots,P_{L+1}).
+\]
+Shrink \(T'\) once more so that no \(Q_O\) becomes identically zero
+in the vertex variables. The fixed constants
+\(B_*=\max_O B_O\) and \(D_*=\max_O\deg_P Q_O\) work simultaneously
+for all colors. The image of the resulting open set contains a
+nonempty open subset of \(T\). Every sufficiently late term of our
+sequence therefore has an admissible lift.
+
+\subsection*{Counting configurations}
+Relabel the three sets according to the chosen projection.
+There are \(O_d(1)\) pairs \((x,y)\) for which \(F(x,y,\cdot)\)
+vanishes identically~\cite[Lemma~2.1]{RSZ}. Indeed the coefficients in \(z\) have no common
+nonconstant factor by irreducibility. Choose a nonzero coefficient
+and a linear combination of the others avoiding all its irreducible
+factors, and apply B\'ezout's theorem. Such pairs contribute \(O_d(N)\)
+triples. Every remaining pair contributes at most \(d\) triples.
+Discarding the pairs on \(\Delta=0\) costs a further \(O(N)\)
+triples, with a constant fixed along the sequence.
+
+For each remaining incident pair choose one witnessing \(z\in C\).
+Choose a single lift of each nonisolated vertex, and retain the most
+frequent color \(O\). We obtain a simple bipartite graph with
+\(\gg_d N^{3/2+\varepsilon}\) edges. Apply Lemma~\ref{chain} to this
+graph. Every sampled configuration lies in
+\((\mathcal Y_O)_{\theta'}\). A configuration in the exceptional
+set satisfies \(Q_O=0\). Outside it, there are at most \(B_*\)
+configurations per boundary, since the labels are fixed and all
+original coordinates lie in \(K\). Hence
+\[
+     1\le 8(L+2)D_*N^{-\delta}
+           +B_*\,8^{L+2}N^{4-2\delta(L+2)}.
+\]
+The right side tends to zero by our choice of \(L\), a contradiction.
+\end{proof}
+
+\begin{cor}\label{unrestricted}
+Fix an irreducible \(F\) as above whose projection onto the
+\((x,y)\)-plane has mixed ramification. For \(A,B\subset K\) of size
+at most \(N\) and \([K:\Q]\le h\),
+\[
+ \#\{(x,y)\in A\times B:\text{there is }z\in K
+                    \text{ with }F(x,y,z)=0\}
+                \ll_{F,h,\varepsilon}N^{3/2+\varepsilon}.
+\]
+\end{cor}
+\begin{proof}
+Use the given projection and take one witness for each pair.
+The exceptional plane curves contain \(O_F(N)\) pairs. After their
+removal the proof uses only that every chosen witness belongs to \(K\).
+\end{proof}
+
+For example, \(F=z^2-x+y\) has mixed ramification along \(x=y\).
+Corollary~\ref{unrestricted} therefore bounds the number of pairs
+of rational numbers in two prescribed sets whose difference is a rational square.
+After replacing \(B\) by \(-B\), this is the square-sum graph
+studied by Shkredov and Solymosi~\cite[Theorem~14]{SS} for integers
+and by Makhul, Roche-Newton, Stevens and Warren
+\cite[Corollary~11]{MRSW} for rationals. Both give the conditional
+exponent \(9/5\) for sets of equal size using uniformity for curves.
+
+This surface is itself of group type, illustrating
+why Lemma~\ref{nongroup} is used only in one direction.
+The argument gives no uniform endpoint estimate of order \(N^{3/2}\).
+The length of the chain must grow as \(\delta\) tends to zero, and the
+arithmetic constant depends on that length.
+
+\subsection*{Acknowledgment}
+OpenAI Codex was used to develop the proposed arguments, prepare
+the manuscript and check references.
+
+\begin{thebibliography}{99}
+
+\bibitem{AV}
+D.~Abramovich and J.~F. Voloch,
+\href{https://nyjm.albany.edu/j/1996/Abramovich-Voloch.pdf}{\emph{Lang's conjectures, fibered powers, and uniformity}},
+New York J. Math. \textbf{2} (1996), 20--34.
+
+\bibitem{AABL}
+N.~Alon, O.~Angel, I.~Benjamini, and E.~Lubetzky,
+\href{https://arxiv.org/abs/0905.0135}{\emph{Sums and products along sparse graphs}},
+Israel J. Math. \textbf{188} (2012), 353--384.
+
+\bibitem{UBL}
+L.~Alp\"oge, Anonymous, and Claude,
+\emph{Uniform Bombieri--Lang}, Project 04, 2026.
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-04/logs/UniformBombieriLang.lean}{\texttt{UniformBombieriLang.lean}},
+lines 19--24, 42--48, 66--74, 86--92 and 99--100.
+See A.~V. Sutherland's
+\href{https://math.mit.edu/~drew/alpoge-anon-claude/project-04/index.html\#UniformBombieriLangProved}{verification report},
+declaration \texttt{w823025.w765667}.
+
+\bibitem{ABT}
+K.~Ascher, L.~Braune, and A.~Turchet,
+\href{https://doi.org/10.1112/blms.12381}{\emph{The Erd\H{o}s--Ulam problem, Lang's conjecture, and uniformity}},
+Bull. Lond. Math. Soc. \textbf{52} (2020), 1053--1063. \href{https://arxiv.org/abs/1901.02616}{arXiv:1901.02616}.
+
+\bibitem{CHM}
+L.~Caporaso, J.~Harris, and B.~Mazur,
+\href{https://doi.org/10.1090/S0894-0347-97-00195-1}{\emph{Uniformity of rational points}},
+J. Amer. Math. Soc. \textbf{10} (1997), 1--35.
+
+\bibitem{DW}
+M.~Davidson and T.~D. Wooley,
+\emph{Bombieri--Lang, Hypothesis \(K^*\), and Waring's problem},
+\href{https://hexagonmath.org/pdf/2612.01182v1}{Hexagon 2612.01182v1} (2026).
+
+\bibitem{DWK}
+M.~Davidson and T.~D. Wooley,
+\emph{Bombieri--Lang, Hypothesis \(K^*\), and Waring's problem over number fields},
+\href{https://hexagonmath.org/pdf/2612.01183v1}{Hexagon 2612.01183v1} (2026).
+
+\bibitem{ES}
+G.~Elekes and E.~Szab\'o,
+\emph{How to find groups? (And how to use them in Erd\H{o}s geometry?)},
+\href{https://doi.org/10.1007/s00493-012-2505-6}{Combinatorica \textbf{32} (2012), 537--571}.
+
+\bibitem{Rie}
+A.~Grothendieck et al.,
+\emph{Rev\^etements \'etales et groupe fondamental (SGA~1)},
+Expos\'e XII, Th\'eor\`eme~5.1,
+\href{https://arxiv.org/abs/math/0206203}{arXiv:math/0206203}.
+
+\bibitem{GJN}
+A.~Grzesik, O.~Janzer, and Z.~L. Nagy,
+\href{https://arxiv.org/abs/1904.07219}{\emph{The Tur\'an number of blow-ups of trees}},
+J. Combin. Theory Ser. B \textbf{156} (2022), 299--309.
+
+\bibitem{Iz}
+A.~Izosimov,
+\href{https://arxiv.org/abs/1212.3298}{\emph{Curvature of Poisson pencils in dimension three}},
+Differential Geom. Appl. \textbf{31} (2013), 557--567.
+
+\bibitem{Kol}
+J.~Koll\'ar, \emph{Resolution of singularities---Seattle lecture},
+\href{https://arxiv.org/abs/math/0508332}{arXiv:math/0508332}.
+
+\bibitem{Kruskal}
+J.~B. Kruskal, Jr.,
+\href{https://doi.org/10.1090/S0002-9939-1956-0078686-7}{\emph{On the shortest spanning subtree of a graph and the traveling salesman problem}},
+Proc. Amer. Math. Soc. \textbf{7} (1956), 48--50.
+
+\bibitem{Mak}
+M.~Makhul, \emph{A geometric criterion for degeneracy in the Elekes--Szab\'o theorem},
+\href{https://arxiv.org/abs/2607.03366v3}{arXiv:2607.03366v3}.
+
+\bibitem{MRSW}
+M.~Makhul, O.~Roche-Newton, S.~Stevens, and A.~Warren,
+\href{https://doi.org/10.1007/s11856-022-2291-9}{\emph{The Elekes--Szab\'o problem and the Uniformity Conjecture}},
+Israel J. Math. \textbf{248} (2022), 39--66.
+Numbering follows \href{https://arxiv.org/abs/2009.13258}{arXiv:2009.13258}.
+
+\bibitem{MRWZ}
+M.~Makhul, O.~Roche-Newton, A.~Warren, and F.~de~Zeeuw,
+\emph{Constructions for the Elekes--Szab\'o and Elekes--R\'onyai problems},
+\href{https://doi.org/10.37236/8668}{Electron. J. Combin. \textbf{27} (2020), P1.57}.
+
+\bibitem{Mus}
+M.~Musta\c{t}\u{a},
+\href{https://arxiv.org/abs/math/0402232}{\emph{Multiplier ideals of hyperplane arrangements}},
+Trans. Amer. Math. Soc. \textbf{358} (2006), 5015--5023.
+
+\bibitem{RSZ}
+O.~E. Raz, M.~Sharir, and F.~de~Zeeuw,
+\emph{Polynomials vanishing on Cartesian products: the Elekes--Szab\'o theorem revisited},
+\href{https://doi.org/10.1215/00127094-3674103}{Duke Math. J. \textbf{165} (2016), 3517--3566}.
+Numbering follows \href{https://arxiv.org/abs/1504.05012}{arXiv:1504.05012}.
+
+\bibitem{SS}
+I.~D. Shkredov and J.~Solymosi,
+\href{https://doi.org/10.1137/20M1367672}{\emph{The Uniformity Conjecture in additive combinatorics}},
+SIAM J. Discrete Math. \textbf{35} (2021), 307--321.
+Numbering follows \href{https://arxiv.org/abs/2005.11559}{arXiv:2005.11559}.
+
+\bibitem{SZ}
+J.~Solymosi and J.~Zahl,
+\href{https://arxiv.org/abs/2211.13294}{\emph{Improved Elekes--Szab\'o type estimates using proximity}},
+J. Combin. Theory Ser. A \textbf{201} (2024), 105813.
+
+\bibitem{spread}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/054K}{Tag 054K} (Chevalley's theorem),
+\href{https://stacks.math.columbia.edu/tag/01ZM}{Tag 01ZM} (limits of schemes of finite presentation)
+and \href{https://stacks.math.columbia.edu/tag/03H2}{Tag 03H2} (Stein factorization).
+
+\bibitem{flat}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/00R4}{Tag 00R4} (miracle flatness)
+and \href{https://stacks.math.columbia.edu/tag/09E3}{Tag 09E3} (Galois extensions and ramification).
+
+\bibitem{Tak}
+S.~Takayama, \emph{On the invariance and the lower semi-continuity
+of plurigenera of algebraic varieties}, J. Algebraic Geom. \textbf{16}
+(2007), 1--18. See also
+\href{https://www.mathsoc.jp/section/algebra/algsymp_past/algsymp08_files/takayama.pdf}{the author's 2008 survey, Theorem~1.5(2)}.
+
+\bibitem{TaoR}
+T.~Tao, \emph{Expanding polynomials over finite fields of large characteristic, and a regularity lemma for definable sets},
+\href{https://arxiv.org/abs/1211.2894}{arXiv:1211.2894}.
+
+\bibitem{TaoU}
+T.~Tao, \href{https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/}{\emph{The Erd\H{o}s--Ulam problem, varieties of general type, and the Bombieri--Lang conjecture}},
+20 December 2014, Theorem~4.
+
+\bibitem{erComp}
+\emph{Near-quadratic Elekes--R\'onyai expansion over the integers},
+companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}

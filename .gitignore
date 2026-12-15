@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.ir
+*.ndjson
+*.ndjson.zst
+*.zip
+.DS_Store
+__pycache__/

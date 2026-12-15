@@ -1,0 +1,365 @@
+Dependency audit passed for 2044 declarations (1539 theorem declarations, including generated ones) in 152 modules.
+def ES.NumberFieldES : Prop :=
+∀ (d h : ℕ),
+  0 < d →
+    0 < h →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ c,
+            0 < c ∧
+              ∀ (F : ES.Poly),
+                ES.Surface d F →
+                  ∀ (K : IntermediateField ℚ ℂ),
+                    FiniteDimensional ℚ ↥K →
+                      Module.finrank ℚ ↥K ≤ h →
+                        ∀ (N : ℕ) (A B C : Finset ℂ),
+                          A.card ≤ N →
+                            B.card ≤ N →
+                              C.card ≤ N →
+                                ES.Within K A →
+                                  ES.Within K B → ES.Within K C → ↑(ES.incidences F A B C) ≤ c * ↑N ^ (3 / 2 + ε)
+def ES.IntegerES : Prop :=
+∀ (d : ℕ),
+  0 < d →
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ c,
+          0 < c ∧
+            ∀ (F : ES.Poly),
+              ES.Surface d F →
+                ∀ (N : ℕ) (A B C : Finset ℤ),
+                  A.card ≤ N →
+                    B.card ≤ N →
+                      C.card ≤ N →
+                        ↑(ES.incidences F (ES.integers A) (ES.integers B) (ES.integers C)) ≤ c * ↑N ^ (3 / 2 + ε)
+def ES.PairBound : ES.Poly → Prop :=
+fun F =>
+  ∀ (h : ℕ),
+    0 < h →
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ c,
+            0 < c ∧
+              ∀ (K : IntermediateField ℚ ℂ),
+                FiniteDimensional ℚ ↥K →
+                  Module.finrank ℚ ↥K ≤ h →
+                    ∀ (N : ℕ) (A B : Finset ℂ),
+                      A.card ≤ N →
+                        B.card ≤ N → ES.Within K A → ES.Within K B → ↑(ES.witnessed F K A B).card ≤ c * ↑N ^ (3 / 2 + ε)
+def ES.Surface : ℕ → ES.Poly → Prop :=
+fun d F => Irreducible F ∧ ES.AllVariables F ∧ MvPolynomial.totalDegree F ≤ d ∧ ¬ES.GroupType F
+def ES.GroupType : ES.Poly → Prop :=
+fun F =>
+  ∃ Q,
+    (∃ x y z, ES.value F x y z = 0 ∧ ES.value Q x y z ≠ 0) ∧
+      ∀ (x y z : ℂ), ES.value F x y z = 0 → ES.value Q x y z ≠ 0 → ES.LocalAdd F x y z
+def ES.BiholomorphicGroupType : ES.Poly → Prop :=
+fun F =>
+  ∃ S,
+    (∃ x y z, ES.value F x y z = 0 ∧ ¬∀ P ∈ S, ES.value P x y z = 0) ∧
+      ∀ (x y z : ℂ), ES.value F x y z = 0 → (¬∀ P ∈ S, ES.value P x y z = 0) → ES.LocalBiholomorphicAdd F x y z
+def ES.Sheet.Transfers : {F : ES.Poly} → ES.Sheet F → ℕ → Prop :=
+fun {F} m L =>
+  ∀ (Ω : Type) [inst : Field Ω] [inst_1 : Algebra ℂ Ω] [IsAlgClosed Ω] (v : ES.Vertex L → Ω) (z : ES.Cuts.Edge L → Ω),
+    AlgebraicIndependent ℂ v → m.Matches v z → ES.Raw.MarkedGT v z
+structure ES.Inputs : Prop
+number of parameters: 0
+fields:
+  ES.Inputs.lang : UniformBombieriLang.Statement
+  ES.Inputs.restrict : ER.RestrictGT
+  ES.Inputs.limit : ER.LimitGT
+  ES.Inputs.special : ER.SpecialGT
+  ES.Inputs.descend : ER.DescendGT
+constructor:
+  ES.Inputs.mk (lang : UniformBombieriLang.Statement) (restrict : ER.RestrictGT) (limit : ER.LimitGT)
+    (special : ER.SpecialGT) (descend : ER.DescendGT) : ES.Inputs
+ES.Power.oriented_power_cover {k : Type} [Field k] {L : ℕ} {b : ES.Cuts.Vertex L → k} {r : ES.Cuts.Edge L → ℕ}
+  [IsAlgClosed k] [CharZero k] (rev : ES.Cuts.Edge L → Bool) (hL : 0 < L) (hb : Set.InjOn b ↑ES.Cuts.boundary)
+  (hr : ∀ (e : ES.Cuts.Edge L), 2 ≤ r e) :
+  let S := ES.Radicals.Cover (ES.Power.oriented b rev) r;
+  ∃ (x : IsDomain S) (x_1 : Module.Free (ES.Power.Base k L) S),
+    Module.Finite (ES.Power.Base k L) S ∧
+      Module.finrank (ES.Power.Base k L) S = ∏ e, r e ∧
+        ES.Power.fractionDegree (ES.Power.Base k L) S = ∏ e, r e ∧
+          ringKrullDim S = ↑(2 * L) ∧
+            UniformBombieriLang.BirationalTypes.GeneralType k (FractionRing S) ∧
+              ∀ (f : ES.Power.Base k L →+* k) (w : ES.Cuts.Edge L → k),
+                (∀ (e : ES.Cuts.Edge L), w e ≠ 0) →
+                  LinearIndependent k fun e d =>
+                    (MvPolynomial.eval₂Hom f w)
+                      ((MvPolynomial.pderiv d) (MvPolynomial.X e ^ r e - MvPolynomial.C (ES.Power.oriented b rev e)))
+ES.sampling_chains (L : ℕ) {δ c : ℝ} (hδ : 0 < δ) (hc : 0 < c) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (A B : Finset ℂ) (G : Finset (ℂ × ℂ)),
+      A.card ≤ N →
+        B.card ≤ N →
+          G ⊆ A ×ˢ B →
+            c * ↑N ^ (3 / 2 + δ) ≤ ↑G.card →
+              ∃ μ,
+                μ.support ⊆ {w | ES.Chain A B G w} ∧
+                  (∀ (D : ℕ) (Q : MvPolynomial (Fin (L + 2) × Bool) ℂ),
+                      Q ≠ 0 →
+                        Q.totalDegree ≤ D →
+                          μ.toOuterMeasure {w | (MvPolynomial.eval (ES.coords w)) Q = 0} ≤
+                            ENNReal.ofReal (8 * (↑L + 2) * ↑D * ↑N ^ (-δ))) ∧
+                    ∀ (M : ℕ) (E : Set (Fin (L + 2) → ℂ × ℂ)),
+                      (∀ (e : (ℂ × ℂ) × ℂ × ℂ), {w | w ∈ E ∧ ES.ends w = e}.encard ≤ ↑M) →
+                        μ.toOuterMeasure E ≤ ENNReal.ofReal (↑M * ↑N ^ 4 * (8 * ↑N ^ (-2 * δ)) ^ (L + 2))
+ES.relative_points {ι : Type} {n : ℕ} [Finite ι] (lang : UniformBombieriLang.Statement) (res : ER.RestrictGT)
+  (lim : ER.LimitGT) (Y : Set (ι ⊕ Fin n → ℂ)) (hY : MvPolynomial.zeroLocus ℂ (MvPolynomial.vanishingIdeal ℂ Y) = Y)
+  (hp : (MvPolynomial.vanishingIdeal ℂ Y).IsPrime) (hg : (ES.totalFamily Y).GenericGT) (h : ℕ) :
+  ∃ E B,
+    E ⊂ Y ∧
+      MvPolynomial.zeroLocus ℂ (MvPolynomial.vanishingIdeal ℂ E) = E ∧
+        ∀ (s : ι → ℂ) (K : IntermediateField ℚ ℂ),
+          FiniteDimensional ℚ ↥K →
+            Module.finrank ℚ ↥K ≤ h →
+              (UniformBombieriLang.UniformBounds.GeneralPosition.points ↑K {x | Sum.elim s x ∈ Y} \
+                    {x | Sum.elim s x ∈ E}).encard ≤
+                ↑B
+ES.sheet_transfer (spec : ER.SpecialGT) (desc : ER.DescendGT) {F : ES.Poly} (hi : Irreducible F)
+  (ha : ES.AllVariables F) (hm : ES.Mixed F) (L : ℕ) (_hL : 1 ≤ L) : ∃ m, m.Transfers L
+ES.Inputs.numberField (u : ES.Inputs) : ES.NumberFieldES
+ES.Inputs.integer (u : ES.Inputs) : ES.IntegerES
+ES.Inputs.unrestricted (u : ES.Inputs) {F : ES.Poly} (hi : Irreducible F) (ha : ES.AllVariables F) (hm : ES.Mixed F) :
+  ES.PairBound F
+'ES.groupType_iff_biholomorphic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.groupType_iff_dvd_traceCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.mixed_iff_planeIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Sharp.surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Sharp.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Sharp.defeats_smaller_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.sampling_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Power.oriented_power_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.groupType_of_no_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.mixed_of_non_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Inertia.glue_sheets' depends on axioms: [propext, Classical.choice, Quot.sound]
+ES.Sheet.coloring {F : ES.Poly} (m : ES.Sheet F) (hi : Irreducible F) (ha : ES.AllVariables F) (L : ℕ) :
+  ∃ Ω x x_1,
+    ∃ (_ : IsAlgClosed Ω),
+      ∃ v z,
+        AlgebraicIndependent ℂ v ∧
+          m.Matches v z ∧
+            ES.Sheet.ideal v z ∈ (ES.Sheet.edgeIdeal F L).minimalPrimes ∧
+              ∃ Δ κ,
+                Δ ≠ 0 ∧
+                  ∀ (p : ES.Vertex L → ℂ) (w : ES.Cuts.Edge L → ℂ),
+                    ES.Sheet.Monochromatic Δ κ p w → Sum.elim p w ∈ MvPolynomial.zeroLocus ℂ (ES.Sheet.ideal v z)
+'ES.Sheet.coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Sheet.same_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Sheet.specialize_ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Sheet.ideal_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.every_sheet_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Deform.all_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.sheet_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.arithmetic_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Family.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.relative_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.geometric_relative_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.geometricGT_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Inputs.numberField' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Inputs.integer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Inputs.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Square.groupType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Square.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Square.pairBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Local module dependencies of ES.Inputs.numberField: [ES.Pack,
+ ES.Spine,
+ ES.DiagramLimit,
+ ES.Mixed,
+ ES.Raw,
+ ER.LimitGeneric,
+ ES.SquareModel,
+ ES.FiniteChoice,
+ ES.TreeKruskal,
+ ES.Taylor,
+ ES.DeformIndependent,
+ ES.Families,
+ ES.MixedField,
+ ES.ValuedLift,
+ ES.RegularTree,
+ ES.SquareGeneric,
+ ES.CurvatureCriterion,
+ ER.SeriesLift,
+ ES.InertiaAxis,
+ ES.GenericField,
+ ES.Statement,
+ ES.InertiaGraph,
+ ES.Transport,
+ ES.PlaceFinite,
+ ES.MixedRatio,
+ ES.MixedLocal,
+ ES.CurveBound,
+ ES.CurvatureSlope,
+ ES.Generic,
+ ES.Compare,
+ ES.RegularPoint,
+ ES.Place,
+ ES.CurvatureSeparate,
+ ES.ColorCount,
+ ES.Lang,
+ ES.Pair,
+ ER.Dominates,
+ ES.Marked,
+ ES.Cuts,
+ ES.Select,
+ ER.GeometryTools,
+ ES.ValuedLiftConjugate,
+ ES.DeformFinite,
+ ER.FormFrame,
+ ES.PlaceDescend,
+ ES.Model,
+ ES.RegularGraph,
+ ES.DeformComponent,
+ ES.InertiaGlue,
+ ES.RegularExists,
+ ES.Capture,
+ ES.DeformField,
+ ES.Tree,
+ ES.Walk,
+ ER.SeriesPlace,
+ ES.Pole,
+ ES.RegularOrder,
+ ES.Axis,
+ ES.Main,
+ ES.UniformChain,
+ ES.Fiber,
+ ES.MixedResidue,
+ ES.GenericComplex,
+ ES.GenericReduction,
+ ES.SquareField,
+ ES.GenericEdge,
+ ER.Generic,
+ ES.Deform,
+ ES.Slots,
+ ES.CurvatureChart,
+ ES.RawLimit,
+ ES.CutsRank,
+ ES.RegularForm,
+ ES.SheetTransfer,
+ ES.Regular,
+ ES.InertiaSpecialize,
+ ER.GenericField,
+ ES.Template,
+ ES.InertiaEdges,
+ ES.GenericGerm,
+ ES.DeformDirect,
+ ES.DeformChain,
+ ER.DiscreteOrder,
+ ES.PlaceBasis,
+ ES.TaylorPath,
+ ES.InertiaSheets,
+ ES.FiberElimination,
+ ES.DeformPlace,
+ ES.InertiaIndependence,
+ ES.Core,
+ ES.Permute,
+ ES.Diagram,
+ ES.Counting,
+ ES.MixedGlobal,
+ ES.TreeDefs,
+ ES.TreeRank,
+ ER.LogFrame,
+ ES.PlaceChart,
+ ES.Implicit,
+ ES.GenericSurface,
+ ER.DescendGT,
+ ES.ImplicitBranch,
+ ES.Curvature,
+ Statements.UniformBombieriLang,
+ ES.SheetModel,
+ ES.Boundary,
+ ES.DeformTransfer,
+ ES.WalkStep]
+Modules reached by ES.Inputs.numberField: 108 of 151
+Local module dependencies of ES.Inputs.unrestricted: [ES.Pack,
+ ES.Spine,
+ ES.DiagramLimit,
+ ES.Mixed,
+ ES.Raw,
+ ER.LimitGeneric,
+ ES.SquareModel,
+ ES.FiniteChoice,
+ ES.TreeKruskal,
+ ES.Taylor,
+ ES.DeformIndependent,
+ ES.Families,
+ ES.MixedField,
+ ES.ValuedLift,
+ ES.RegularTree,
+ ES.SquareGeneric,
+ ER.SeriesLift,
+ ES.InertiaAxis,
+ ES.Statement,
+ ES.InertiaGraph,
+ ES.Transport,
+ ES.PlaceFinite,
+ ES.MixedRatio,
+ ES.MixedLocal,
+ ES.CurveBound,
+ ES.Compare,
+ ES.Place,
+ ES.ColorCount,
+ ES.Lang,
+ ES.Pair,
+ ER.Dominates,
+ ES.Marked,
+ ES.Cuts,
+ ES.Select,
+ ER.GeometryTools,
+ ES.ValuedLiftConjugate,
+ ES.DeformFinite,
+ ER.FormFrame,
+ ES.PlaceDescend,
+ ES.Model,
+ ES.RegularGraph,
+ ES.DeformComponent,
+ ES.InertiaGlue,
+ ES.RegularExists,
+ ES.Capture,
+ ES.DeformField,
+ ES.Tree,
+ ES.Walk,
+ ER.SeriesPlace,
+ ES.RegularOrder,
+ ES.Axis,
+ ES.Main,
+ ES.UniformChain,
+ ES.MixedResidue,
+ ES.GenericEdge,
+ ES.Deform,
+ ES.Slots,
+ ES.RawLimit,
+ ES.CutsRank,
+ ES.RegularForm,
+ ES.SheetTransfer,
+ ES.Regular,
+ ES.InertiaSpecialize,
+ ES.Template,
+ ES.InertiaEdges,
+ ES.GenericGerm,
+ ES.DeformDirect,
+ ES.DeformChain,
+ ER.DiscreteOrder,
+ ES.PlaceBasis,
+ ES.TaylorPath,
+ ES.InertiaSheets,
+ ES.FiberElimination,
+ ES.DeformPlace,
+ ES.InertiaIndependence,
+ ES.Core,
+ ES.Diagram,
+ ES.Counting,
+ ES.TreeDefs,
+ ES.TreeRank,
+ ER.LogFrame,
+ ES.PlaceChart,
+ ES.Implicit,
+ ER.DescendGT,
+ ES.ImplicitBranch,
+ Statements.UniformBombieriLang,
+ ES.SheetModel,
+ ES.Boundary,
+ ES.DeformTransfer,
+ ES.WalkStep]
+Modules reached by ES.Inputs.unrestricted: 90 of 151

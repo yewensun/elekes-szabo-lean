@@ -1,0 +1,74 @@
+ES.numberFieldES : ES.NumberFieldES
+ES.integerES : ES.IntegerES
+ES.unrestricted {F : ES.Poly} (hi : Irreducible F) (ha : ES.AllVariables F) (hm : ES.Mixed F) : ES.PairBound F
+ES.Square.rational_pairs_bound (ε : ℝ) (he : 0 < ε) :
+  ∃ c,
+    0 < c ∧
+      ∀ (plus : Bool) (N : ℕ) (A B : Finset ℚ),
+        A.card ≤ N → B.card ≤ N → ↑(ES.Square.squarePairs plus A B).card ≤ c * ↑N ^ (3 / 2 + ε)
+ES.Square.integer_pairs_bound (ε : ℝ) (he : 0 < ε) :
+  ∃ c,
+    0 < c ∧
+      ∀ (plus : Bool) (N : ℕ) (A B : Finset ℤ),
+        A.card ≤ N → B.card ≤ N → ↑(ES.Square.squarePairs plus A B).card ≤ c * ↑N ^ (3 / 2 + ε)
+'w823025.w765667' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ER.Project04.restrictGT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ER.Project04.limitGT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ER.Project04.specialGT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ER.Project04.descendGT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.verifiedInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.numberFieldES' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.integerES' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.squareDifferences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.squareDirect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Square.numberField_pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Square.rational_pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.Square.integer_pairs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.arithmeticCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.relativePoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.geometricComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+ES.elekes_szabo (d h : ℕ) (hd : 0 < d) (hh : 0 < h) (ε : ℝ) (he : 0 < ε) :
+  ∃ c,
+    0 < c ∧
+      ∀ (F : ES.Poly),
+        Irreducible F →
+          MvPolynomial.totalDegree F ≤ d →
+            (MvPolynomial.pderiv 0) F * (MvPolynomial.pderiv 1) F * (MvPolynomial.pderiv 2) F ≠ 0 →
+              ¬ES.BiholomorphicGroupType F →
+                ∀ (K : IntermediateField ℚ ℂ),
+                  FiniteDimensional ℚ ↥K →
+                    Module.finrank ℚ ↥K ≤ h →
+                      ∀ (N : ℕ) (A B C : Finset ℂ),
+                        A.card ≤ N →
+                          B.card ≤ N →
+                            C.card ≤ N →
+                              ES.Within K A →
+                                ES.Within K B → ES.Within K C → ↑(ES.incidences F A B C) ≤ c * ↑N ^ (3 / 2 + ε)
+ES.coloredComponents {F : ES.Poly} (hi : Irreducible F) (ha : ES.AllVariables F) (hm : ES.Mixed F) (L : ℕ)
+  (hl : 1 ≤ L) :
+  ∃ Ω x x_1,
+    ∃ (_ : IsAlgClosed Ω),
+      ∃ v z,
+        AlgebraicIndependent ℂ v ∧
+          ES.Sheet.ideal v z ∈ (ES.Sheet.edgeIdeal F L).minimalPrimes ∧
+            ES.GeometricGT ↥(ES.Deform.boundaryField ℂ (ES.Raw.inside v z)) ↥(ES.Raw.Generated v z) ∧
+              ∃ Δ κ,
+                Δ ≠ 0 ∧
+                  ∀ (p : ES.Vertex L → ℂ) (w : ES.Cuts.Edge L → ℂ),
+                    ES.Sheet.Monochromatic Δ κ p w → Sum.elim p w ∈ MvPolynomial.zeroLocus ℂ (ES.Sheet.ideal v z)
+ES.geometricRelativePoints {ι : Type} {n : ℕ} [Finite ι] (Y : Set (ι ⊕ Fin n → ℂ))
+  (hY : MvPolynomial.zeroLocus ℂ (MvPolynomial.vanishingIdeal ℂ Y) = Y) (hp : (MvPolynomial.vanishingIdeal ℂ Y).IsPrime)
+  (hg : (ES.totalFamily Y).GeometricGenericGT) (h : ℕ) :
+  ∃ E B,
+    E ⊂ Y ∧
+      MvPolynomial.zeroLocus ℂ (MvPolynomial.vanishingIdeal ℂ E) = E ∧
+        ∀ (s : ι → ℂ) (K : IntermediateField ℚ ℂ),
+          FiniteDimensional ℚ ↥K →
+            Module.finrank ℚ ↥K ≤ h →
+              (UniformBombieriLang.UniformBounds.GeneralPosition.points ↑K {x | Sum.elim s x ∈ Y} \
+                    {x | Sum.elim s x ∈ E}).encard ≤
+                ↑B
+'ES.elekes_szabo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.coloredComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ES.geometricRelativePoints' depends on axioms: [propext, Classical.choice, Quot.sound]

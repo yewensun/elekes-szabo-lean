@@ -1,0 +1,11 @@
+#!/bin/sh
+# Run a command with all the verified modules on the Lean search path.
+set -eu
+cd "$(dirname "$0")"
+ulimit -s 65520 || true
+test -s .lake/proof/ArithmeticReplay.olean && test -s .lake/geo/Complete.olean || {
+  echo 'Run ./verify.sh first.' >&2
+  exit 1
+}
+export LEAN_PATH="$(lake env printenv LEAN_PATH):$PWD/.lake/proof:$PWD/.lake/geo"
+exec "$@"

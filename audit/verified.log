@@ -1,0 +1,31 @@
+Lean 4.34.1, empty base = true
+Replaying 214188 declarations, explicit axioms added: [Quot.sound, Classical.choice, propext]
+Kernel checked ES.elekes_szabo
+Kernel checked ES.coloredComponents
+Kernel checked ES.geometricRelativePoints
+Kernel checked ES.numberFieldES
+Kernel checked ES.integerES
+Kernel checked ES.unrestricted
+Kernel checked ES.Sharp.surface
+Kernel checked ES.Sharp.lower_bound
+Kernel checked ES.Sharp.defeats_smaller_exponent
+Kernel checked ES.groupType_iff_biholomorphic
+Kernel checked ES.groupType_iff_dvd_traceCurvature
+Kernel checked ES.sampling_chains
+Kernel checked ES.Power.oriented_power_cover
+Kernel checked ES.mixed_iff_planeIndex
+Kernel checked ES.groupType_of_no_mixed
+Kernel checked ES.Sheet.coloring
+Kernel checked ES.geometricComponents
+Kernel checked ES.arithmeticCover
+Kernel checked ER.Project04.restrictGT
+Kernel checked ES.relativePoints
+Kernel checked ES.Square.groupType
+Kernel checked ES.Square.mixed
+Kernel checked ES.squareDirect
+Kernel checked ES.squareDifferences
+Kernel checked ES.Square.numberField_pairs_bound
+Kernel checked ES.Square.rational_pairs_bound
+Kernel checked ES.Square.integer_pairs_bound
+Kernel checked ES.numberFieldES : ExpectedNumberFieldBound
+Kernel checked ES.integerES : ExpectedIntegerBound
